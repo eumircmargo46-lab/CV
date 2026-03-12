@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi Portafolio</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --primary: #1a2942;
+    --accent: #2e6fda;
+    --light: #f5f7fa;
+    --text: #333;
+    --muted: #666;
+    --border: #dde2eb;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; color: var(--text); background: #fff; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(8px); border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1rem 2.5rem; z-index: 100;
+  }
+  .logo { font-size: 1.25rem; font-weight: 700; color: var(--primary); letter-spacing: -0.5px; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh; display: flex; align-items: center;
+    background: linear-gradient(135deg, var(--primary) 0%, #1e3a5f 60%, #2e6fda22 100%);
+    padding: 0 2.5rem; padding-top: 5rem;
+  }
+  .hero-content { max-width: 700px; }
+  .hero-tag {
+    display: inline-block; background: rgba(46,111,218,0.2); color: #7db3f5;
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+    padding: 0.4rem 1rem; border-radius: 20px; margin-bottom: 1.5rem;
+    border: 1px solid rgba(46,111,218,0.3);
+  }
+  .hero-content h1 { font-size: clamp(2.5rem, 5vw, 4rem); color: #fff; line-height: 1.15; margin-bottom: 1rem; }
+  .hero-content h1 span { color: #7db3f5; }
+  .hero-content p { font-size: 1.1rem; color: #a0b4cc; line-height: 1.7; margin-bottom: 2rem; max-width: 520px; }
+  .btn { display: inline-block; padding: 0.85rem 2rem; border-radius: 6px; font-weight: 600; font-size: 0.95rem; text-decoration: none; transition: all 0.2s; cursor: pointer; border: none; }
+  .btn-primary { background: var(--accent); color: #fff; margin-right: 1rem; }
+  .btn-primary:hover { background: #255bb5; transform: translateY(-1px); }
+  .btn-outline { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,0.4); }
+  .btn-outline:hover { border-color: #fff; background: rgba(255,255,255,0.08); }
+
+  /* SECTIONS */
+  section { padding: 5rem 2.5rem; }
+  .section-label { font-size: 0.78rem; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem; }
+  .section-title { font-size: clamp(1.8rem, 3vw, 2.4rem); color: var(--primary); font-weight: 700; margin-bottom: 1rem; }
+  .section-sub { color: var(--muted); line-height: 1.7; max-width: 560px; }
+  .container { max-width: 1000px; margin: 0 auto; }
+
+  /* SOBRE MÍ */
+  #sobre { background: var(--light); }
+  .sobre-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; margin-top: 3rem; }
+  .sobre-avatar {
+    width: 100%; aspect-ratio: 1; border-radius: 12px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 5rem; color: rgba(255,255,255,0.15);
+  }
+  .sobre-text p { color: var(--muted); line-height: 1.8; margin-bottom: 1rem; }
+  .stats { display: flex; gap: 2rem; margin-top: 1.5rem; }
+  .stat span { display: block; font-size: 1.8rem; font-weight: 700; color: var(--primary); }
+  .stat small { color: var(--muted); font-size: 0.85rem; }
+
+  /* HABILIDADES */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .skill-card {
+    background: var(--light); border: 1px solid var(--border); border-radius: 10px;
+    padding: 1.75rem; transition: all 0.25s;
+  }
+  .skill-card:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 8px 24px rgba(46,111,218,0.12); }
+  .skill-icon { font-size: 2rem; margin-bottom: 1rem; }
+  .skill-card h3 { font-size: 1rem; font-weight: 700; color: var(--primary); margin-bottom: 0.4rem; }
+  .skill-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.5; }
+
+  /* PROYECTOS */
+  #proyectos { background: var(--light); }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .project-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; transition: all 0.25s; }
+  .project-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.1); }
+  .project-thumb { height: 160px; display: flex; align-items: center; justify-content: center; font-size: 3rem; }
+  .project-body { padding: 1.5rem; }
+  .project-tag { font-size: 0.72rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem; }
+  .project-body h3 { font-size: 1.05rem; font-weight: 700; color: var(--primary); margin-bottom: 0.5rem; }
+  .project-body p { font-size: 0.85rem; color: var(--muted); line-height: 1.5; }
+
+  /* CONTACTO */
+  .contact-box {
+    background: linear-gradient(135deg, var(--primary), #1e3a5f);
+    border-radius: 16px; padding: 3.5rem; text-align: center; margin-top: 3rem;
+  }
+  .contact-box h3 { color: #fff; font-size: 1.8rem; margin-bottom: 0.75rem; }
+  .contact-box p { color: #a0b4cc; margin-bottom: 2rem; }
+  .contact-links { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .contact-link {
+    display: flex; align-items: center; gap: 0.5rem;
+    background: rgba(255,255,255,0.1); color: #fff; text-decoration: none;
+    padding: 0.75rem 1.5rem; border-radius: 8px; font-size: 0.9rem; font-weight: 500;
+    border: 1px solid rgba(255,255,255,0.15); transition: all 0.2s;
+  }
+  .contact-link:hover { background: rgba(255,255,255,0.2); }
+
+  /* FOOTER */
+  footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--border); }
+
+  /* FADE IN */
+  .fade { opacity: 0; transform: translateY(24px); transition: opacity 0.6s, transform 0.6s; }
+  .fade.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 700px) {
+    nav { padding: 1rem 1.25rem; }
+    .nav-links { gap: 1rem; }
+    section { padding: 3.5rem 1.25rem; }
+    .sobre-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .sobre-avatar { max-width: 200px; margin: 0 auto; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Tu Nombre</div>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre mí</a></li>
+    <li><a href="#habilidades">Habilidades</a></li>
+    <li><a href="#proyectos">Proyectos</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-content fade">
+    <div class="hero-tag">Portafolio Personal</div>
+    <h1>Hola, soy <span>Tu Nombre</span></h1>
+    <p>Profesional apasionado por crear soluciones de alto impacto. Con experiencia en [tu área], me dedico a entregar resultados de calidad y construir relaciones de confianza.</p>
+    <a href="#proyectos" class="btn btn-primary">Ver proyectos</a>
+    <a href="#contacto" class="btn btn-outline">Contáctame</a>
+  </div>
+</section>
+
+<!-- SOBRE MÍ -->
+<section id="sobre">
+  <div class="container">
+    <div class="sobre-grid">
+      <div class="sobre-avatar fade">👤</div>
+      <div class="sobre-text fade">
+        <div class="section-label">Sobre mí</div>
+        <h2 class="section-title">¿Quién soy?</h2>
+        <p>Soy un profesional con sólida experiencia en [tu área]. Me caracterizo por mi compromiso, atención al detalle y orientación a resultados.</p>
+        <p>A lo largo de mi carrera he trabajado en proyectos que me han permitido desarrollar habilidades clave y construir una visión amplia de mi campo.</p>
+        <div class="stats">
+          <div class="stat"><span>5+</span><small>Años de experiencia</small></div>
+          <div class="stat"><span>30+</span><small>Proyectos completados</small></div>
+          <div class="stat"><span>20+</span><small>Clientes satisfechos</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HABILIDADES -->
+<section id="habilidades">
+  <div class="container">
+    <div class="fade">
+      <div class="section-label">Habilidades</div>
+      <h2 class="section-title">¿Qué ofrezco?</h2>
+      <p class="section-sub">Estas son las áreas en las que puedo aportarte mayor valor.</p>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card fade">
+        <div class="skill-icon">📊</div>
+        <h3>Habilidad 1</h3>
+        <p>Descripción breve de esta habilidad y cómo la aplico en mi trabajo diario.</p>
+      </div>
+      <div class="skill-card fade">
+        <div class="skill-icon">🎯</div>
+        <h3>Habilidad 2</h3>
+        <p>Descripción breve de esta habilidad y cómo la aplico en mi trabajo diario.</p>
+      </div>
+      <div class="skill-card fade">
+        <div class="skill-icon">🤝</div>
+        <h3>Habilidad 3</h3>
+        <p>Descripción breve de esta habilidad y cómo la aplico en mi trabajo diario.</p>
+      </div>
+      <div class="skill-card fade">
+        <div class="skill-icon">💡</div>
+        <h3>Habilidad 4</h3>
+        <p>Descripción breve de esta habilidad y cómo la aplico en mi trabajo diario.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROYECTOS -->
+<section id="proyectos">
+  <div class="container">
+    <div class="fade">
+      <div class="section-label">Proyectos</div>
+      <h2 class="section-title">Mi trabajo</h2>
+      <p class="section-sub">Una selección de proyectos que reflejan mi experiencia y forma de trabajar.</p>
+    </div>
+    <div class="projects-grid">
+      <div class="project-card fade">
+        <div class="project-thumb" style="background:#eef3ff;">📁</div>
+        <div class="project-body">
+          <div class="project-tag">Categoría</div>
+          <h3>Proyecto 1</h3>
+          <p>Descripción breve del proyecto, el reto que resolviste y el resultado obtenido.</p>
+        </div>
+      </div>
+      <div class="project-card fade">
+        <div class="project-thumb" style="background:#f0faf4;">📋</div>
+        <div class="project-body">
+          <div class="project-tag">Categoría</div>
+          <h3>Proyecto 2</h3>
+          <p>Descripción breve del proyecto, el reto que resolviste y el resultado obtenido.</p>
+        </div>
+      </div>
+      <div class="project-card fade">
+        <div class="project-thumb" style="background:#fff8ee;">📈</div>
+        <div class="project-body">
+          <div class="project-tag">Categoría</div>
+          <h3>Proyecto 3</h3>
+          <p>Descripción breve del proyecto, el reto que resolviste y el resultado obtenido.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="container">
+    <div class="fade">
+      <div class="section-label">Contacto</div>
+      <h2 class="section-title">¿Trabajamos juntos?</h2>
+    </div>
+    <div class="contact-box fade">
+      <h3>¡Hablemos!</h3>
+      <p>Estoy disponible para nuevos proyectos, colaboraciones o simplemente para charlar.</p>
+      <div class="contact-links">
+        <a href="mailto:tu@email.com" class="contact-link">✉️ tu@email.com</a>
+        <a href="#" class="contact-link">💼 LinkedIn</a>
+        <a href="#" class="contact-link">🐙 GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Tu Nombre · Todos los derechos reservados</p>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver(els => {
+    els.forEach(el => { if (el.isIntersecting) { el.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
